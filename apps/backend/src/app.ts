@@ -8,6 +8,7 @@ import { limiter } from "./middlewares/ratelimit.middleware.js";
 import { notFound } from "./middlewares/notfound.middleware.js";
 import { requestId } from "./middlewares/requestTracker.middleware.js";
 import authRoutes from "./modules/auth/auth.router.js";
+import { globalErrorHandler } from "./middlewares/error-handler.middleware.js";
 
 // Initialize Express application
 const app: Application = express();
@@ -31,5 +32,8 @@ app.use("/auth", authRoutes);
 
 // Not found handler
 app.use(notFound);
+
+//global error handler
+app.use(globalErrorHandler);
 
 export default app;
