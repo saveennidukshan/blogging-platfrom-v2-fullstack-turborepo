@@ -3,6 +3,7 @@ import { PasswordHash } from "../../utils/hashing.js";
 import { generateTokens } from "../../utils/tokenService.js";
 import { User } from "../../../generated/prisma/client.js";
 import type { UserRegisterInput, Metadata, AuthUserOutput, UserLoginInput, AuthData, RefreshUserOutput } from "./auth.types.js";
+import { ApplicatioError } from "../../shared/application-errors.js";
 
 export class AuthService {
     constructor (
@@ -12,9 +13,9 @@ export class AuthService {
     async registerUseCase( registerInput: UserRegisterInput, metadata: Metadata ): Promise<AuthUserOutput> {
     const { email, username, password } = registerInput;
     const existingUser = await this.authRepository.findByEmail(email);
-    if (existingUser) throw new Error("Email already exists");
+    if (existingUser) throw new ApplicatioError({ code: "CRED_ERR", message: "Email alredy exists", statusCode: 400 })
     const isUsernameValid = await this.authRepository.isUsernameAvailable(username);
-    if (!isUsernameValid) throw new Error("Username already exists");
+    if (!isUsernameValid) throw new ApplicatioError({ code: "CRED_ERR", message: "Username alredy exists", statusCode: 400 })
     const userId = crypto.randomUUID();
     const tokenId = crypto.randomUUID();
     const passwordHash = await PasswordHash.hash(password);
@@ -41,8 +42,8 @@ export class AuthService {
     async loginUseCase (loginInput: UserLoginInput, metadata: Metadata): Promise<AuthUserOutput>{
         const { email, password } = loginInput;
         const user = await this.authRepository.findByEmail(email);
-        if (!user) throw new Error("invalid credentials");
-        if (!(await PasswordHash.compare(password, user.passwordHash))) throw new Error("invalid credentials");
+        if (!user) throw new ApplicatioError({ code: "INVALID_CRED", message: "Invalid credentials", statusCode: 401 })
+        if (!(await PasswordHash.compare(password, user.passwordHash))) throw new ApplicatioError({ code: "INVALID_CRED", message: "Invalid credentials", statusCode: 401 })
         const tokenId = crypto.randomUUID()
         const tokens = generateTokens(user.id, tokenId);
         const tokenHash = await PasswordHash.hash(tokens.rfToken)
@@ -52,7 +53,7 @@ export class AuthService {
             tokenHash,
             metadata
         )
-        if (!insertedToken) throw new Error("Token insertion failed");
+        if (!insertedToken) throw new ApplicatioError({ code: "TOKEN_ERR", message: "Token insertion error", statusCode: 400 })
         return {
             data: this.toAuthUserOutput(user, tokens.accessToken),
             rfToken: tokens.rfToken
