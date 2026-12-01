@@ -16,6 +16,25 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "test": {
+      "cache": false
+    },
+
+    "test:unit": {
+      "cache": false
+    },
+
+    "test:integration": {
+      "cache": false
+    },
+
+    "test:e2e": {
+      "cache": false
+    },
+
+    "test:coverage": {
+      "cache": false
     }
   }
 }
