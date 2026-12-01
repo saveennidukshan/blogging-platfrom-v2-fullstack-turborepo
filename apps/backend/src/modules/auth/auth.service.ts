@@ -4,6 +4,8 @@ import { generateTokens } from "../../utils/tokenService.js";
 import { User } from "../../../generated/prisma/client.js";
 import type { UserRegisterInput, Metadata, AuthUserOutput, UserLoginInput, AuthData, RefreshUserOutput } from "./auth.types.js";
 import { ApplicatioError } from "../../shared/application-errors.js";
+import { generateResetToken } from "../../utils/tokenGenerator.js";
+import configs from "../../config/dotenv.config.js";
 
 export class AuthService {
     constructor (
@@ -80,6 +82,18 @@ export class AuthService {
             rfToken: tokens.rfToken
         }
 
+    }
+
+    async forgotPasswordUseCase (email: string, metadata: Metadata): Promise<void> {
+        const user = await this.authRepository.findByEmail(email);
+        if (!user) return;
+        const { token, tokenHash } = generateResetToken();
+        const resetToken = await this.authRepository.insertRestToken(user.id, tokenHash);
+        if(!resetToken) return;
+        const resetBase64 = Buffer.from(token, 'utf8').toString('base64');
+        const resetLink = `${configs.frontend_reset_url}?token=${resetBase64}`
+        // todo: need to send link
+        console.log(resetLink);
     }
 
     private toAuthUserOutput(user: User, accessToken: string): AuthData{

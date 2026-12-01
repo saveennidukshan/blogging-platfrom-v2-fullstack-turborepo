@@ -39,6 +39,20 @@ export const createAuthController = (
             }
         });
     }
+    const forgetPassword: RequestHandler = async (req, res) => {
+        const metadata: Metadata = {
+            userIp: req.ip,
+            userAgent: req.get("user-agent") ?? undefined,
+        };
+        await authService.forgotPasswordUseCase(req.body.email as string, metadata);
+        return res.status(200).json({
+            success: true,
+            message: "If have account recovery email will sent",
+            meta:{
+                requestId: res.locals.requestId
+            }
+        });
+    }
 
     const refresh: RequestHandler = async (req, res) => {
         const metadata: Metadata = {
@@ -57,5 +71,5 @@ export const createAuthController = (
         });
     }
 
-    return { register, login, refresh };
+    return { register, login, refresh, forgetPassword };
 };

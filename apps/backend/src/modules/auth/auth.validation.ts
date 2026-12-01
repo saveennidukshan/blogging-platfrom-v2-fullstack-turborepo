@@ -47,3 +47,13 @@ export const usernameSchema = Joi.object({
     "string.empty": "Username is required."
   })
 });
+
+export const forgotPasswordSchema = Joi.object({
+  email: Joi.string()
+    .email()
+    .required()
+    .messages({
+      "string.email": "Please provide a valid email",
+      "any.required": "Email is required",
+    })
+});

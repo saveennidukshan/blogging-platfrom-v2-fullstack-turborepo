@@ -10,7 +10,8 @@ export const configs = {
     jwt_rf_expires_in: process.env.JWT_REFRESH_EXPIRES_IN || "7d",
     jwt_issuer: process.env.JWT_ISS || "auth-service",
     kafka_url: process.env.KAFKA_CONN_URL || "localhost:9092",
-    app_environment: process.env.APP_ENV || "production"
+    app_environment: process.env.APP_ENV || "production",
+    frontend_reset_url: process.env.FRONTEND_RESET_URL || "http://localhost:5173/reset-password"
 }
 
 export default configs;

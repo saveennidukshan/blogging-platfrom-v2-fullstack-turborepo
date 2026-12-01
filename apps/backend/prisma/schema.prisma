@@ -39,6 +39,7 @@ model User {
   loginType  LoginType @default(DEFAULT)
 
   refreshTokens RfTokens[]
+  resetTokens ResetToken[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -83,4 +84,14 @@ model AuthOutbox {
   updatedAt DateTime @updatedAt
 
   @@index([status, createdAt])
+}
+
+
+model ResetToken {
+  tokenId String @id @default(uuid())
+  tokenHash String
+  createdAt DateTime @default(now())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
 }
