@@ -16,6 +16,17 @@ export const globalErrorHandler: ErrorRequestHandler = (err, req, res, next) => 
       });
       return;
     }
+    if (err instanceof TypeError) {
+        res.status(400).json({
+        success: false,
+        message: "Invalid JSON request body",
+        error: {
+          code: "INVALID_JSON",
+        },
+        meta: { requestId },
+      });
+      return;
+    }
 
     res.status(500).json({
         success: false,
