@@ -38,11 +38,19 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 26
-          cache: npm
-          cache-dependency-path: package-lock.json
+          package-manager-cache: false
 
+      # Do this outside the repository: the runner's bundled npm (11.x)
+      # would otherwise reject the root package's npm 12.2.3 devEngines.
       - name: Use the repository's npm version
         run: npm install --global npm@12.2.3
+        working-directory: ${{ runner.temp }}
+
+      - name: Verify npm version
+        run: |
+          npm --version
+          node --version
+        working-directory: ${{ runner.temp }}
 
       - name: Install dependencies
         run: npm ci
