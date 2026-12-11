@@ -321,8 +321,13 @@ describe("Authentication API end-to-end (in-memory persistence)", () => {
 
     expect(known.status).toBe(200);
     expect(unknown.status).toBe(200);
-    expect(known.body).toEqual(unknown.body);
+    const { meta: knownMeta, ...knownPublicResponse } = known.body;
+    const { meta: unknownMeta, ...unknownPublicResponse } = unknown.body;
+    expect(knownPublicResponse).toEqual(unknownPublicResponse);
     expect(known.body.message).toBe("If have account recovery email will sent");
+    expect(knownMeta.requestId).toEqual(expect.any(String));
+    expect(unknownMeta.requestId).toEqual(expect.any(String));
+    expect(knownMeta.requestId).not.toBe(unknownMeta.requestId);
     expect(resetTokens).toHaveLength(1);
     expect(log).toHaveBeenCalledOnce();
     log.mockRestore();
