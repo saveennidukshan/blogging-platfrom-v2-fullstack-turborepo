@@ -90,7 +90,7 @@ export class AuthService {
         const { token, tokenHash } = generateResetToken();
         const resetToken = await this.authRepository.insertRestToken(user.id, tokenHash);
         if(!resetToken) return;
-        const resetBase64 = Buffer.from(token, 'utf8').toString('base64');
+        const resetBase64 = Buffer.from(token, 'utf8').toString('base64url');
         const resetLink = `${configs.frontend_reset_url}?token=${resetBase64}`
         // todo: need to send link
         console.log(resetLink);
