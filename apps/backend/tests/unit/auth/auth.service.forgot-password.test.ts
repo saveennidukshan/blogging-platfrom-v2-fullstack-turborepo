@@ -104,7 +104,7 @@ describe("AuthService.forgotPasswordUseCase", () => {
       userAgent: "Vitest",
     });
 
-    const encodedToken = Buffer.from(resetToken.token, "utf8").toString("base64");
+    const encodedToken = Buffer.from(resetToken.token, "utf8").toString("base64url");
     expect(log).toHaveBeenCalledOnce();
     expect(log).toHaveBeenCalledWith(expect.stringContaining("?token=" + encodedToken));
     log.mockRestore();
