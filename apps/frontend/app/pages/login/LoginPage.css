@@ -1,0 +1,261 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'DM Sans', sans-serif;
+  background: #fff;
+  color: #202020;
+}
+
+/* Login form */
+
+.auth-main {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.auth-form-wrapper {
+  width: 100%;
+  max-width: 390px;
+  margin: 0;
+}
+
+/* Form heading */
+
+.form-heading {
+  margin-bottom: 30px;
+}
+
+.form-heading .eyebrow {
+  color: #92958d;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.form-heading h2 {
+  font-size: 35px;
+  letter-spacing: -1.5px;
+  margin: 13px 0 8px;
+  font-weight: 700;
+}
+
+.form-heading p {
+  color: #898989;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Google login */
+
+.google-btn {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border: 1px solid #e3e3e3;
+  border-radius: 5px;
+  background: #fff;
+  color: #303030;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.google-btn:hover {
+  background: #f8f8f6;
+}
+
+/* Separator */
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 26px 0;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #ebebeb;
+}
+
+/* Form fields */
+
+.field {
+  margin-bottom: 21px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  color: #353535;
+}
+
+.field input {
+  width: 100%;
+  height: 47px;
+  padding: 0 13px;
+  border: 1px solid #e1e1e1;
+  border-radius: 5px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  background: #fff;
+  transition: border-color 0.2s;
+  color: #303030;
+}
+
+.field input:focus {
+  border-color: #626b54;
+}
+
+.field input::placeholder {
+  color: #b4b4b4;
+}
+
+/* Password field */
+
+.field-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-heading a {
+  color: #30372b;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 60px;
+}
+
+.password-wrapper button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #777;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Sign in button */
+
+.submit-btn {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 5px;
+  background: #30372b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover {
+  background: #444d3b;
+}
+
+.submit-btn span {
+  font-size: 18px;
+}
+
+/* Terms and conditions */
+
+.terms {
+  margin-top: 25px;
+  text-align: center;
+  color: #a0a0a0;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.terms a {
+  color: #626b54;
+  text-decoration: none;
+}
+
+/* Sign up */
+
+.signup-text {
+  margin: 24px 0 0;
+  text-align: center;
+  color: #898989;
+  font-size: 12px;
+}
+
+.signup-text a {
+  color: #626b54;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-text a:hover,
+.terms a:hover,
+.field-heading a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .auth-layout {
+    padding: 22px 18px;
+  }
+
+  .form-heading h2 {
+    font-size: 30px;
+  }
+
+  .auth-form-wrapper {
+    max-width: 390px;
+  }
+}
